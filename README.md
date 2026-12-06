@@ -2,4 +2,10 @@
 
 Lab assignments and practical work for CSC 200 – Data Structures and Algorithms.
 
-Each lab is kept in its own directory (for example, `Lab_10/`) with its source files and a short README explaining how to compile and run it.
+## Labs
+
+| Directory | Topic |
+|---|---|
+| [Lab_10](Lab_10/) | Binary Search Tree (BST) |
+
+Each lab is kept in its own directory with its source files and instructions for compiling and running it.
