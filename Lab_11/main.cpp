@@ -64,9 +64,17 @@ void testAVLInsertionCases() {
 void runRequiredScenarioAVL() {
     AVLTree tree; const int values[]={40,20,60,10,30,50,70};
     std::cout << "\n========== REQUIRED AVL SCENARIO ==========\n";
-    for(int i=0;i<7;++i) { std::cout << "\nInsert " << values[i] << "\n"; tree.insertNode(values[i]); tree.visualizeTree(); }
-    std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found")
-              << "\nSearch 99: " << (tree.findNode(99)?"found":"not found") << "\n";
+    for(int i=0;i<7;++i) {
+        std::cout << "\nInsert " << values[i] << "\n";
+        tree.insertNode(values[i]); tree.visualizeTree();
+        std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
+    }
+    std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found") << "\n";
+    tree.visualizeTree();
+    std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
+    std::cout << "Search 99: " << (tree.findNode(99)?"found":"not found") << "\n";
+    tree.visualizeTree();
+    std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
     const int removals[]={10,20,40};
     for(int i=0;i<3;++i) {
         std::cout << "\nDelete " << removals[i] << ": " << (tree.deleteNode(removals[i])?"deleted\n":"not found\n");
@@ -78,11 +86,16 @@ void runRequiredScenarioRB() {
     RBTree tree; const int values[]={40,20,60,10,30,50,70};
     std::cout << "\n========== REQUIRED RED-BLACK SCENARIO ==========\n";
     for(int i=0;i<7;++i) {
-        std::cout << "\nInsert " << values[i] << "\n"; tree.insertNode(values[i]); tree.visualizeTree();
+        std::cout << "\nInsert " << values[i] << "\n";
+        tree.insertNode(values[i]); tree.visualizeTree();
         std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
     }
-    std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found")
-              << "\nSearch 99: " << (tree.findNode(99)?"found":"not found") << "\n";
+    std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found") << "\n";
+    tree.visualizeTree();
+    std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
+    std::cout << "Search 99: " << (tree.findNode(99)?"found":"not found") << "\n";
+    tree.visualizeTree();
+    std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
     const int removals[]={10,20,40};
     for(int i=0;i<3;++i) {
         std::cout << "\nDelete " << removals[i] << ": " << (tree.deleteNode(removals[i])?"deleted\n":"not found\n");
