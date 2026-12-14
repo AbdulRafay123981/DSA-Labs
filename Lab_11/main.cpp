@@ -67,13 +67,14 @@ void runRequiredScenarioAVL() {
     for(int i=0;i<7;++i) {
         std::cout << "\nInsert " << values[i] << "\n";
         tree.insertNode(values[i]); tree.visualizeTree();
+        std::cout << "In-order: "; tree.inOrderTraversal();
         std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
     }
     std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found") << "\n";
-    tree.visualizeTree();
+    tree.visualizeTree(); std::cout << "In-order: "; tree.inOrderTraversal();
     std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
     std::cout << "Search 99: " << (tree.findNode(99)?"found":"not found") << "\n";
-    tree.visualizeTree();
+    tree.visualizeTree(); std::cout << "In-order: "; tree.inOrderTraversal();
     std::cout << "AVL valid: " << (tree.isBalanced()?"yes":"NO") << "\n";
     const int removals[]={10,20,40};
     for(int i=0;i<3;++i) {
@@ -88,13 +89,14 @@ void runRequiredScenarioRB() {
     for(int i=0;i<7;++i) {
         std::cout << "\nInsert " << values[i] << "\n";
         tree.insertNode(values[i]); tree.visualizeTree();
+        std::cout << "In-order: "; tree.inOrderTraversal();
         std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
     }
     std::cout << "\nSearch 30: " << (tree.findNode(30)?"found":"not found") << "\n";
-    tree.visualizeTree();
+    tree.visualizeTree(); std::cout << "In-order: "; tree.inOrderTraversal();
     std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
     std::cout << "Search 99: " << (tree.findNode(99)?"found":"not found") << "\n";
-    tree.visualizeTree();
+    tree.visualizeTree(); std::cout << "In-order: "; tree.inOrderTraversal();
     std::cout << "Red-Black valid: " << (tree.validateProperties()?"yes":"NO") << "\n";
     const int removals[]={10,20,40};
     for(int i=0;i<3;++i) {
