@@ -29,6 +29,6 @@ private:
     void inOrderTraversal(RBNode* T) const;
     void visualizeTree(RBNode* T, int depth) const;
     int blackHeight(RBNode* T, bool& valid) const;
-    bool validateBST(RBNode* T, long long low, long long high) const;
+    bool validateBST(RBNode* T, long long low, long long high, RBNode* expectedParent) const;
 };
 #endif
