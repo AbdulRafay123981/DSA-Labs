@@ -197,11 +197,13 @@ int RBTree::blackHeight(RBNode* T, bool& valid) const {
     if (T->color && (T->left->color || T->right->color)) valid = false;
     return leftHeight + (T->color ? 0 : 1);
 }
-bool RBTree::validateBST(RBNode* T, long long low, long long high) const {
+bool RBTree::validateBST(RBNode* T, long long low, long long high,
+                         RBNode* expectedParent) const {
     if (T == NIL) return true;
-    if (T->data <= low || T->data >= high) return false;
-    return validateBST(T->left, low, T->data) &&
-           validateBST(T->right, T->data, high);
+    if (T->parent != expectedParent || T->data <= low || T->data >= high)
+        return false;
+    return validateBST(T->left, low, T->data, T) &&
+           validateBST(T->right, T->data, high, T);
 }
 bool RBTree::validateProperties() const {
     if (NIL->color != false || NIL->left != NIL || NIL->right != NIL) return false;
@@ -211,5 +213,5 @@ bool RBTree::validateProperties() const {
     blackHeight(root, valid);
     return valid && validateBST(root,
         static_cast<long long>(std::numeric_limits<int>::min()) - 1,
-        static_cast<long long>(std::numeric_limits<int>::max()) + 1);
+        static_cast<long long>(std::numeric_limits<int>::max()) + 1, NIL);
 }
