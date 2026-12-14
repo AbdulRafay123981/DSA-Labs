@@ -24,7 +24,7 @@ private:
     int height(AVLNode* T) const; // empty = 0, leaf = 1
     int balanceFactor(AVLNode* T) const;
     void updateBalance(AVLNode* T);
-    bool validateBalance(AVLNode* T) const;
+    bool validateAVL(AVLNode* T, AVLNode* expectedParent, long long low, long long high) const;
     AVLNode* leftRotate(AVLNode* T);
     AVLNode* rightRotate(AVLNode* T);
     void rebalanceFrom(AVLNode* T);
