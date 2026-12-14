@@ -1,6 +1,7 @@
 #include "AVLTree.h"
 #include <algorithm>
 #include <iostream>
+#include <limits>
 
 AVLNode::AVLNode(int value, AVLNode* parentNode)
     : data(value), balanceFactor(0), parent(parentNode), left(nullptr), right(nullptr) {}
@@ -21,11 +22,14 @@ int AVLTree::balanceFactor(AVLNode* T) const {
 void AVLTree::updateBalance(AVLNode* T) {
     if (T) T->balanceFactor = balanceFactor(T);
 }
-bool AVLTree::validateBalance(AVLNode* T) const {
+bool AVLTree::validateAVL(AVLNode* T, AVLNode* expectedParent,
+                          long long low, long long high) const {
     if (!T) return true;
     const int actual = balanceFactor(T);
-    return actual == T->balanceFactor && actual >= -1 && actual <= 1 &&
-           validateBalance(T->left) && validateBalance(T->right);
+    if (T->parent != expectedParent || T->data <= low || T->data >= high ||
+        actual != T->balanceFactor || actual < -1 || actual > 1) return false;
+    return validateAVL(T->left, T, low, T->data) &&
+           validateAVL(T->right, T, T->data, high);
 }
 AVLNode* AVLTree::findNode(int x) const {
     AVLNode* current = root;
@@ -141,4 +145,8 @@ void AVLTree::visualizeTree() const {
 }
 int AVLTree::getRootValue() const { return root ? root->data : 0; }
 int AVLTree::getHeight() const { return height(root); }
-bool AVLTree::isBalanced() const { return validateBalance(root); }
+bool AVLTree::isBalanced() const {
+    return validateAVL(root, nullptr,
+        static_cast<long long>(std::numeric_limits<int>::min()) - 1,
+        static_cast<long long>(std::numeric_limits<int>::max()) + 1);
+}
